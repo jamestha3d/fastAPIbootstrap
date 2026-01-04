@@ -8,3 +8,6 @@ Not using fastapicli so running with ^
 asyncpg # for async connection to pg
 
 pydantic-settings# for async postgres
+
+
+from FastAPI beyond crud by Ssali Jonathan
