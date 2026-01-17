@@ -2,6 +2,9 @@ from pydantic import BaseModel
 import uuid
 from datetime import datetime, date
 books = []
+from src.reviews.schemas import ReviewModel
+from src.tags.schemas import TagModel
+from typing import List
 
 class Book(BaseModel):
     uid: uuid.UUID
@@ -17,6 +20,10 @@ class Book(BaseModel):
     def __str__(self):
         return f"{self.title} by {self.author}"
     
+class BookDetailModel(Book):
+    reviews: List[ReviewModel]
+    tags: List[TagModel]
+
 class BookCreateModel(BaseModel):
     title: str
     author: str

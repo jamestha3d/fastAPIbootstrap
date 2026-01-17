@@ -11,3 +11,7 @@ pydantic-settings# for async postgres
 
 
 from FastAPI beyond crud by Ssali Jonathan
+
+# Alembic Migration
+alembic init -t(template) async(template to use) migrations(folder)
+alembic init -t async migrations
