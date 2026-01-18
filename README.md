@@ -25,3 +25,11 @@ flower: is the visual representation of celery tasks
 celery -A src.celery_tasks.celery_app flower
 
 DEFAULT SWAGGER DOCS = http://localhost:8000/docs
+
+OPENAPI SCHEMA  = localhost:8000/openapi.json (localhost:8000/api/v1/openapi.json after specifying url)
+
+USING SCHEMATHESIS on the OPEN API SCHEMA
+
+st run http://localhost:8000/openapi.json    
+st run http://localhost:8000/openapi.json --checks all 
+^If you get errors add --experimental=openapi-3.1  
