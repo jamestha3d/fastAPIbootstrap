@@ -12,6 +12,7 @@ from .enums import Role
 from src.errors import InvalidToken, RevokedToken, RefreshTokenRequired, AccessTokenRequired, InsufficientPermission, UserAlreadyExists, UserNotFound
 from src.mail import create_message, mail
 from fastapi import APIRouter, Depends, status, BackgroundTasks
+from src.celery_tasks import send_email
 
 auth_router = APIRouter()
 user_service = UserService()
@@ -22,8 +23,10 @@ session = get_session()
 async def send_mail(emails: EmailModel):
     emails = emails.addresses
     html = "<h1>Welcome to the app</h1>"
-    message = create_message(recipients=emails, subject="Welcome", body=html)
-    await mail.send_message(message)
+    subject = "Welcome to the app"
+    # message = create_message(recipients=emails, subject="Welcome", body=html)
+    # await mail.send_message(message)
+    send_email.delay(emails, subject, html)
     return {"message": "Email sent successfully"} # JSONResponse(content={"message": "Email sent successfully"})
     # return JSONResponse(content={"message": "Email sent successfully"})
 
@@ -43,9 +46,10 @@ async def create_user_account(user_data: UserCreateModel, bg_tasks: BackgroundTa
     <p> Please click this <a href="{link}">link</a> to verify your email</p>
 
     """
-    message = create_message(recipients=[email], subject="Verify your email", body=html_message)
+    #message = create_message(recipients=[email], subject="Verify your email", body=html_message)
     #await mail.send_message(message)
-    bg_tasks.add_task(mail.send_message, message) # basic FastAPI background task, which runs in a separate thread. Can put a lot of load on server.
+    #bg_tasks.add_task(mail.send_message, message) # basic FastAPI background task, which runs in a separate thread. Can put a lot of load on server.
+    send_email.delay([email], "Verify your email", html_message) # now using celery to send email
     return {
         'message': 'Account created successfully. Please check email to verify your account',
         'user': new_user,
