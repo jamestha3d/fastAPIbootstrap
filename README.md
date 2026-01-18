@@ -22,3 +22,6 @@ Use asgiref to convert async code to sync to run inside celery(which doesnt supp
 celery -A src.celery_tasks.celery_app worker
 
 flower: is the visual representation of celery tasks
+celery -A src.celery_tasks.celery_app flower
+
+DEFAULT SWAGGER DOCS = http://localhost:8000/docs

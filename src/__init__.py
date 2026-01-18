@@ -21,6 +21,12 @@ app = FastAPI(
     title = "Book", # Swagger
     description = "REST API",
     version=version,
+    #docs_url="/api/{version}/docs",
+    # contact={
+    #     "name": "Bookly API",
+    #     "url": "https://github.com/bookly-api",
+    #     "email": "bookly-api@gmail.com",
+    # },
     # lifespan=life_span # Removing lifespan function so that db does not initialized on server start
 )
 
