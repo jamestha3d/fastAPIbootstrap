@@ -16,6 +16,8 @@ import uuid
 
 from src.auth.dependencies import AccessTokenBearer, RoleChecker
 from src.auth.enums import Role
+from src.errors import BookNotFound, UserNotFound
+
 book_router = APIRouter()
 book_service = BookService()
 
@@ -50,7 +52,7 @@ token_details:dict = Depends(access_token_bearer)) -> dict:
     book = await book_service.get_book(book_uid, session)
 
     if book is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail='Book not found')
+        raise BookNotFound()
     return book
     # for book in books:
     #     if book['uid'] == book_id:
@@ -75,7 +77,7 @@ async def update_book(book_uid: uuid.UUID, book_update_data: BookUpdateModel, se
 token_details:dict = Depends(access_token_bearer)) -> dict:
     updated_book = await book_service.update_book(book_uid, book_update_data, session)
     if not updated_book:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+        raise BookNotFound()
     return updated_book
 
 @book_router.delete("/{book_uid}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[role_checker])
@@ -83,7 +85,7 @@ async def delete_book(book_uid: uuid.UUID, session:AsyncSession = Depends(get_se
 token_details:dict = Depends(access_token_bearer)) -> None:
     book_to_delete = await book_service.delete_book(book_uid, session)
     if book_to_delete is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+        raise BookNotFound()
     return book_to_delete
 
 @book_router.post('/generate')
