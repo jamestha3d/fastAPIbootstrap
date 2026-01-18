@@ -1,0 +1,7 @@
+Generic single-database configuration with an async dbapi.
+
+# Create Migration
+alembic revision --autogenerate -m 'init'
+
+# Apply Latest Migration
+alemic upgrade head
